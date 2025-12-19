@@ -38,6 +38,11 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for x in shots:
+                if i.collides_with(x):
+                    log_event("asteroid_shot")
+                    x.kill()
+                    i.split()
         for i in drawable:
             i.draw(screen)
         pygame.display.flip()
