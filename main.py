@@ -32,6 +32,7 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        player1.limit -= dt
         for i in asteroids:
             if i.collides_with(player1):
                 log_event("player_hit")
